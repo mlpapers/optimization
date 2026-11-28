@@ -38,6 +38,8 @@
 - **Sophia** - Combines momentum with an intermittently estimated diagonal Hessian and clipping. Designed for language-model pretraining; curvature estimation adds its own cost and choices. [Liu et al. 2024](<https://arxiv.org/abs/2305.14342> "Sophia: A Scalable Stochastic Second-order Optimizer for Language Model Pre-training; ICLR").
 - **Muon for language-model training** - Studies matrix-orthogonalized updates at scale, including weight decay, update scaling, and distributed implementation. [Liu et al. 2025](<https://arxiv.org/abs/2502.16982> "Muon is Scalable for LLM Training; arXiv").
 - **Semi-gradient updates** - Stop-gradient operations can produce update fields without a scalar potential. [Flow-map convergence](https://mlpapers.org/generative-models/#flow-matching-and-transport) covers a case with convergent idealized dynamics.
+- **AdEMAMix** - Mixes fast and slow exponential averages of gradients. In the reported 1.3B language-model run, training on 101B tokens performs comparably to AdamW trained on 197B tokens. [Pagliardini et al. 2025](<https://proceedings.iclr.cc/paper_files/paper/2025/hash/a2cf225ba392627529efef14dc857e22-Abstract-Conference.html> "The AdEMAMix Optimizer: Better, Faster, Older; ICLR").
+    - **Momentum and rotation** - With decoupled weight decay, slow momentum grows scale-invariant parameter norms and slows their rotation. Norm swaps transfer most of AdEMAMix's loss advantage to AdamW in a 124M Llama on FineWeb. Radius control leaves a third of the gap under cosine LR. [Graldi et al. 2026](<https://arxiv.org/abs/2611.29588v1> "How Multi-Timescale Memory Cools Optimization: Theory and Evidence from AdEMAMix; arXiv").
 
 ## Training schedules and online control
 
