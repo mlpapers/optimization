@@ -1,5 +1,7 @@
 # Optimization
 
+An optimizer may have access to derivatives, noisy function values or only the outcomes of a few expensive trials. The methods below differ in how they spend that information, enforce constraints and choose what to evaluate next.
+
 ## Foundations and constrained optimization
 
 - **L-BFGS** - A limited-memory quasi-Newton method for large nonlinear optimization. Approximates curvature without storing a full dense Hessian. [Liu and Nocedal 1989](<https://link.springer.com/article/10.1007/BF01589116> "On the limited memory BFGS method for large scale optimization; Mathematical Programming").
